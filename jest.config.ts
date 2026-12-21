@@ -1,10 +1,10 @@
-import { pathsToModuleNameMapper, JestConfigWithTsJest } from 'ts-jest';
-import { compilerOptions } from './tsconfig.json';
+import { pathsToModuleNameMapper, type JestConfigWithTsJest } from 'ts-jest';
+import { readFileSync } from 'node:fs';
 
 const config: JestConfigWithTsJest = {
   preset: 'ts-jest',
   testEnvironment: 'node',
-  moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths, {
+  moduleNameMapper: pathsToModuleNameMapper(JSON.parse(readFileSync('./tsconfig.json', 'utf8')).compilerOptions.paths, {
     prefix: '<rootDir>/',
   }),
   transform: {

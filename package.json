@@ -38,15 +38,24 @@
   "scripts": {
     "build": "npm run clean && npm ci && concurrently 'npm:build:cjs' 'npm:build:es' 'npm:build:types'",
     "build:cjs": "tsc -p tsconfig.cjs.json && tsc-alias",
-    "build:es": "tsc -p tsconfig.es.json && tsc-alias",
+    "build:es": "tsc -p tsconfig.es.json && tsc-alias --project tsconfig.es.json --resolve-full-paths",
     "build:types": "tsc -p tsconfig.types.json && tsc-alias",
     "clean": "rimraf --glob './dist-*' '*.tsbuildinfo'",
     "lint": "eslint --fix */**/*.ts && prettier --write */**/*.ts",
     "test": "jest"
   },
   "overrides": {
-    "glob": "14.0.9",
+    "@jest/reporters": {
+      "glob": "14.0.9"
+    },
+    "jest-config": {
+      "glob": "14.0.9"
+    },
+    "jest-runtime": {
+      "glob": "14.0.9"
+    },
     "test-exclude": {
+      "glob": "14.0.9",
       "minimatch": "11.0.20"
     }
   },
